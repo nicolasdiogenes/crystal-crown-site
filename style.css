@@ -1,14 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@800&display=swap');
- 
+
 :root {
   --noite: #07040f;
   --roxo: #a21cff;
   --amarelo: #ffe600;
   --ouro: #f5b800;
+  --madeira-tom: #ffffff;
 }
- 
+:root[data-tema="escuro"] { --madeira-tom: #44435c; }
+
 * { box-sizing: border-box; margin: 0; padding: 0; }
- 
+
 body {
   min-height: 100vh;
   display: grid;
@@ -16,29 +18,29 @@ body {
   background: var(--noite);
   overflow: hidden;
 }
- 
-/* ---------- Fundo desfocado ---------- */
+
+/* ---------- Fundo: portão de madeira com desfoque leve ---------- */
 .fundo {
   position: fixed;
-  inset: 0;
-  filter: blur(70px);
+  inset: -30px;
+  background-color: var(--madeira-tom);
+  background-blend-mode: multiply;
+  background-size: 128px 128px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' shape-rendering='crispEdges'><rect width='16' height='64' fill='%239c7a45'/><rect x='16' width='16' height='64' fill='%238a6a3a'/><rect x='32' width='16' height='64' fill='%23a5834d'/><rect x='48' width='16' height='64' fill='%2392713f'/><path fill='%235e4426' d='M15 0h1v64h-1zM31 0h1v64h-1zM47 0h1v64h-1zM63 0h1v64h-1zM0 40h15v1H0zM16 12h15v1H16zM32 52h15v1H32zM48 28h15v1H48z'/><path fill='%23775a30' d='M5 4v10h1V4zM9 46v12h1V46zM22 20v14h1V20zM26 2v8h1V2zM38 36v12h1V36zM42 8v10h1V8zM54 44v14h1V44zM58 16v10h1V16z'/><path fill='%23b79258' d='M3 22v8h1v-8zM19 44v8h1v-8zM35 18v10h1V18zM51 4v8h1V4z'/></svg>");
+  filter: blur(3px);
 }
- 
-.orbe {
-  position: absolute;
-  border-radius: 50%;
-  opacity: .75;
-  animation: flutuar 14s ease-in-out infinite alternate;
+
+/* Vinheta: escurece as bordas e deixa o centro iluminado */
+.fundo {
+  position: fixed;
+  inset: -30px;
+  background-color: var(--madeira-tom);
+  background-blend-mode: multiply;
+  background-size: 128px 128px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' shape-rendering='crispEdges'><rect width='64' height='16' fill='%239c7a45'/><rect y='16' width='64' height='16' fill='%238a6a3a'/><rect y='32' width='64' height='16' fill='%23a5834d'/><rect y='48' width='64' height='16' fill='%2392713f'/><path fill='%235e4426' d='M0 15h64v1H0zM0 31h64v1H0zM0 47h64v1H0zM0 63h64v1H0zM40 0h1v15h-1zM12 16h1v15h-1zM52 32h1v15h-1zM28 48h1v15h-1z'/><path fill='%23775a30' d='M4 5h10v1H4zM46 9h12v1H46zM20 22h14v1H20zM2 26h8v1H2zM8 38h12v1H8zM44 42h10v1H44zM30 54h12v1H30zM6 58h8v1H6z'/><path fill='%23b79258' d='M18 3h8v1h-8zM50 20h8v1h-8zM24 36h10v1H24zM10 52h8v1h-8z'/></svg>");
+  filter: blur(3px);
 }
-.orbe.roxo     { width: 55vmax; height: 55vmax; background: var(--roxo);   top: -15%; left: -12%; }
-.orbe.amarelo  { width: 40vmax; height: 40vmax; background: var(--amarelo); bottom: -18%; right: -8%; animation-delay: -5s; }
-.orbe.violeta  { width: 35vmax; height: 35vmax; background: #5b13b8;       bottom: 5%;  left: 30%; animation-delay: -9s; }
- 
-@keyframes flutuar {
-  from { transform: translate(0, 0) scale(1); }
-  to   { transform: translate(6vmax, -4vmax) scale(1.12); }
-}
- 
+
 /* ---------- Quadrado central ---------- */
 .quadro {
   position: relative;
@@ -51,21 +53,22 @@ body {
   gap: clamp(28px, 8vw, 56px);
   padding: 8%;
   border-radius: 28px;
-  background: #000;
-  border: 2px solid rgba(162, 28, 255, .7);
+  background: rgba(0, 0, 0, .92);
+  border: 2px solid rgba(162, 28, 255, .5);
   box-shadow:
-    0 0 0 1px rgba(255, 230, 0, .35),
-    0 0 60px rgba(162, 28, 255, .45),
-    0 30px 80px rgba(0, 0, 0, .6);
+    0 0 0 1px rgba(255, 230, 0, .3),
+    0 0 60px rgba(162, 28, 255, .25),
+    0 30px 80px rgba(0, 0, 0, .5);
 }
- 
+
+
 /* O fundo preto do JPEG some sobre o quadro */
 .logo {
   width: 100%;
   height: auto;
   mix-blend-mode: screen;
 }
- 
+
 /* ---------- Botão ---------- */
 .botao {
   position: relative;
@@ -84,7 +87,7 @@ body {
     0 12px 28px rgba(255, 230, 0, .4);
   transition: transform .15s ease, box-shadow .15s ease;
 }
- 
+
 /* Brilho que passa pelo botão */
 .botao::after {
   content: "";
@@ -95,14 +98,12 @@ body {
   transform: skewX(-20deg);
   transition: left .6s ease;
 }
- 
+
 .botao:hover { transform: translateY(-3px); box-shadow: 0 9px 0 #a87a00, 0 18px 36px rgba(255, 230, 0, .55); }
 .botao:hover::after { left: 130%; }
 .botao:active { transform: translateY(5px); box-shadow: 0 1px 0 #a87a00, 0 6px 14px rgba(255, 230, 0, .4); }
 .botao:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
- 
+
 @media (prefers-reduced-motion: reduce) {
-  .orbe { animation: none; }
   .botao, .botao::after { transition: none; }
 }
- 
