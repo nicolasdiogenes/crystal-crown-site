@@ -1,0 +1,35 @@
+.ev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+
+.ev-card {
+  padding: 22px 18px;
+  border: 2px solid var(--tinta-suave);
+  background: var(--cartao);
+  text-align: center;
+}
+.ev-card h3 { font: 700 1.5rem/1.15 'Old Standard TT', serif; overflow-wrap: anywhere; }
+
+.ev-data {
+  display: block;
+  margin: 8px 0 18px;
+  font: italic 400 1rem 'Old Standard TT', serif;
+  color: var(--tinta-suave);
+}
+
+.ev-tempo { display: flex; justify-content: center; gap: 10px; }
+.ev-un {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 4px 8px;
+  background: var(--placa);
+  border: 3px solid var(--borda-escura);
+}
+.ev-num {
+  display: block;
+  font: 700 clamp(1.4rem, 3vw, 1.8rem)/1 'Silkscreen', monospace;
+  color: var(--letra-placa);
+  text-shadow: 2px 2px 0 var(--borda-escura);
+}
+.ev-rot { display: block; margin-top: 6px; font: 700 10px 'Silkscreen', monospace; color: var(--letra-placa); }
+
+.ev-fim { margin: 0; padding: 14px 0; font: 700 1.2rem 'Old Standard TT', serif; }
+.ev-vazio { text-align: center; font-size: 1.1rem; }
