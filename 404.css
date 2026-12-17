@@ -1,0 +1,107 @@
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Silkscreen:wght@400&display=swap');
+
+/* ---------- Cores: modo claro ---------- */
+:root {
+  --fundo-base: #d9d3c5;
+  --textura-opacidade: .5;
+  --textura-filtro: saturate(.3) brightness(1.2) contrast(.85);
+  --texto: #2e2c28;
+  --texto-suave: #55514a;
+  --coroa: #6d6d73;
+  --coroa-borda: #38383d;
+  --coroa-furo: #d9d3c5;
+}
+
+/* ---------- Cores: modo escuro ---------- */
+:root[data-tema="escuro"] {
+  --fundo-base: #1c1c1e;
+  --textura-opacidade: .3;
+  --textura-filtro: grayscale(1) brightness(.6) contrast(.9);
+  --texto: #f2f2f2;
+  --texto-suave: #a5a5a8;
+  --coroa: #ffffff;
+  --coroa-borda: #ffffff;
+  --coroa-furo: #1c1c1e;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  background: var(--fundo-base);
+  color: var(--texto);
+  font-family: 'Old Standard TT', Georgia, serif;
+}
+
+/* Madeira desbotada por trás de tudo */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-size: 128px 128px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' shape-rendering='crispEdges'><rect width='64' height='16' fill='%239c7a45'/><rect y='16' width='64' height='16' fill='%238a6a3a'/><rect y='32' width='64' height='16' fill='%23a5834d'/><rect y='48' width='64' height='16' fill='%2392713f'/><path fill='%235e4426' d='M0 15h64v1H0zM0 31h64v1H0zM0 47h64v1H0zM0 63h64v1H0zM40 0h1v15h-1zM12 16h1v15h-1zM52 32h1v15h-1zM28 48h1v15h-1z'/><path fill='%23775a30' d='M4 5h10v1H4zM46 9h12v1H46zM20 22h14v1H20zM2 26h8v1H2zM8 38h12v1H8zM44 42h10v1H44zM30 54h12v1H30zM6 58h8v1H6z'/><path fill='%23b79258' d='M18 3h8v1h-8zM50 20h8v1h-8zM24 36h10v1H24zM10 52h8v1h-8z'/></svg>");
+  opacity: var(--textura-opacidade);
+  filter: var(--textura-filtro);
+}
+
+/* ---------- Centro ---------- */
+.centro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(18px, 4vw, 32px);
+  padding: 32px 20px;
+  text-align: center;
+}
+
+.centro h1 {
+  font: 700 clamp(2.4rem, 9vw, 4.5rem)/1.05 'UnifrakturCook', serif;
+  color: var(--texto);
+}
+
+.coroa { width: clamp(190px, 52vw, 340px); height: auto; }
+
+.coroa-corpo path,
+.coroa-corpo rect,
+.coroa-corpo circle {
+  fill: var(--coroa);
+  stroke: var(--coroa-borda);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.coroa-interrogacao path {
+  fill: none;
+  stroke: var(--coroa-furo);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.coroa-interrogacao circle { fill: var(--coroa-furo); }
+
+/* Subtítulo: negrito e escuro no claro */
+.centro p {
+  max-width: 28ch;
+  font: 700 clamp(1.05rem, 3.6vw, 1.5rem)/1.4 'Old Standard TT', serif;
+  color: var(--texto);
+}
+
+/* Subtítulo: itálico suave no escuro */
+:root[data-tema="escuro"] .centro p {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--texto-suave);
+}
+
+/* ---------- "Erro: 404" bem pequenininho ---------- */
+.codigo {
+  padding: 14px 20px 18px;
+  text-align: center;
+  font: 400 11px 'Silkscreen', monospace;
+  letter-spacing: .08em;
+  color: var(--texto-suave);
+}

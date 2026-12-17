@@ -132,3 +132,8 @@ body {
   .jj-paper { padding: 16px; }
   .jj-lis { column-count: 1; }
 }
+
+.jj-man p,
+.jj-n p {
+  white-space: pre-line;
+}
