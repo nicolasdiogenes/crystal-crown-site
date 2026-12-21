@@ -42,32 +42,38 @@ body {
 }
 
 /* ---------- Quadrado central ---------- */
+body { overflow: auto; padding: 20px 0; }
+
 .quadro {
   position: relative;
+  isolation: isolate;
   width: min(88vw, 520px);
-  aspect-ratio: 1 / 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  gap: clamp(28px, 8vw, 56px);
-  padding: 8%;
-  border-radius: 28px;
-  background: rgba(0, 0, 0, .92);
-  border: 2px solid rgba(162, 28, 255, .5);
-  box-shadow:
-    0 0 0 1px rgba(255, 230, 0, .3),
-    0 0 60px rgba(162, 28, 255, .25),
-    0 30px 80px rgba(0, 0, 0, .5);
+  gap: 12px;
 }
 
+.quadro::before { content: none; }
 
-/* O fundo preto do JPEG some sobre o quadro */
-.logo {
+.arte-entrada {
+  display: block;
   width: 100%;
   height: auto;
-  mix-blend-mode: screen;
+  border-radius: 12%;
 }
+
+
+/* Texto só para leitores de tela */
+.so-leitor {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 
 /* ---------- Botão ---------- */
 .botao {

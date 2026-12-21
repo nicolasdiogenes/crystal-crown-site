@@ -44,7 +44,7 @@ body {
 .jj-side { display: flex; flex-direction: column; }
 .jj-logo {
   display: block;
-  padding: 6px 0 22px;
+  padding: 0 0 10px;
   font: 700 36px/1 'UnifrakturCook', serif;
   color: var(--letra-placa);
   text-align: center;
@@ -122,7 +122,7 @@ body {
 .jj-n p { margin-top: 8px; font-size: 1rem; line-height: 1.55; text-align: justify; }
 
 /* ---------- Celular ---------- */
-@media (max-width: 760px) {
+  .jj-logo img { width: 100%; max-height: none; 
   .jj { grid-template-columns: 1fr; padding: 12px; gap: 14px; }
   .jj-side { flex-direction: row; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
   .jj-logo { padding: 0; font-size: 28px; }
@@ -133,7 +133,89 @@ body {
   .jj-lis { column-count: 1; }
 }
 
+  
 .jj-man p,
 .jj-n p {
   white-space: pre-line;
+}
+.jj-logo {
+  display: block;
+  padding: 0 0 14px;
+  font: 700 36px/1 'UnifrakturCook', serif;
+  color: var(--letra-placa);
+  text-align: center;
+  text-decoration: none;
+  text-shadow: 3px 3px 0 var(--borda-escura);
+}
+
+.jj-logo img {
+  display: block;
+  width: 100%;
+  max-height: 200px;
+  object-fit: contain;
+  margin: 0 auto;
+  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, .85)) drop-shadow(0 8px 14px rgba(0, 0, 0, .45));
+}
+
+@media (min-width: 761px) {
+  .jj-logo { padding-bottom: 0; }
+
+  .jj-logo img {
+    transform: scale(1.12);
+    transform-origin: center bottom;
+  }
+}
+
+.jj-side > .jj-logo {
+  align-self: center;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0;
+}
+
+.jj-side > .jj-logo img {
+  width: auto;
+  max-width: 100%;
+  pointer-events: none;
+}
+
+.jj-side > .jj-menu {
+  position: relative;
+  z-index: 1;
+}
+
+@media (min-width: 761px) {
+  .jj-side > .jj-logo img {
+    transform: scale(1.45);
+    transform-origin: center;
+  }
+}
+
+@media (max-width: 760px) {
+  .jj-side > .jj-logo {
+    max-width: 150px;
+  }
+}
+
+.jj-side > .jj-logo {
+  position: relative;
+  pointer-events: none;
+}
+
+.jj-side > .jj-logo::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 90%;
+  height: 48px;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+@media (max-width: 760px) {
+  .jj-side > .jj-logo::after {
+    height: 34px;
+  }
 }
