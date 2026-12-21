@@ -9,7 +9,10 @@ Site oficial do Crystal Crown SMP, servidor de RP no Minecraft Bedrock: crystalc
 - Sobre nós: equipe do Crystal Crown
 
 ## Feito com
-HTML, CSS e JavaScript puro, com modo escuro e layout responsivo para celular. Domínio próprio com DNS na Cloudflare.
+HTML, CSS e JavaScript puro, com modo escuro e layout responsivo para celular. Domínio próprio!
+
+## Ícone do site (favicon)
+Preview com a logo do site utilizando o favicon :)
 
 ## Autor
 Nícolas Diógenes · github.com/nicolasdiogenes
