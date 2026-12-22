@@ -33,3 +33,44 @@
 
 .ev-fim { margin: 0; padding: 14px 0; font: 700 1.2rem 'Old Standard TT', serif; }
 .ev-vazio { text-align: center; font-size: 1.1rem; }
+
+.ev-cal {
+  margin-top: 18px;
+  text-align: center;
+}
+
+.ev-cal summary {
+  display: list-item;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 10px 14px;
+  color: var(--letra-placa);
+  background: var(--placa);
+  border: 2px solid var(--borda-escura);
+  font: 700 .75rem/1.4 'Silkscreen', monospace;
+  cursor: pointer;
+}
+
+.ev-cal summary:hover {
+  background: var(--placa-hover, var(--placa));
+}
+
+.ev-cal-opcoes {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 14px;
+  margin-top: 8px;
+}
+
+.ev-cal-opcoes a {
+  padding: 8px 4px;
+  color: var(--tinta);
+  font: 700 1rem/1.25 'Old Standard TT', serif;
+  text-decoration: underline;
+}
+
+.ev-cal :is(summary, a):focus-visible {
+  outline: 2px solid var(--tinta);
+  outline-offset: 3px;}

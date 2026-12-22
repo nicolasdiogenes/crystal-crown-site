@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Status · Crystal Crown</title>
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="jornal.css">
+  <link rel="stylesheet" href="sobre.css">
+  <link rel="stylesheet" href="eventos.css">
+
+  <style>
+    .jj.status-layout {
+      display: grid;
+      grid-template-columns: 220px minmax(0, 1fr);
+      grid-template-areas: "menu conteudo";
+    }
+
+    .status-layout > .jj-side { grid-area: menu; }
+    .status-layout > .pg-main { grid-area: conteudo; }
+
+    .status-cartao h2 {
+      margin-bottom: 12px;
+      font: 700 1.5rem/1.15 'Old Standard TT', serif;
+    }
+
+    .status-cartao p {
+      font: 700 1rem/1.4 'Silkscreen', monospace;
+    }
+
+    @media (max-width: 760px) {
+      .jj.status-layout {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "menu"
+          "conteudo";
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="jj status-layout">
+    <aside class="jj-side">
+      <a class="jj-logo" href="index.html">
+        <img src="imagens/letralogo.png" alt="Crystal Crown">
+      </a>
+
+      <nav class="jj-menu" aria-label="Menu principal">
+        <a href="reino.html">Jornal</a>
+        <a href="status.html" class="on" aria-current="page">Status</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="formularios.html">Formulários</a>
+        <a href="sobre.html">Sobre nós</a>
+      </nav>
+
+      <div class="jj-redes">
+        <a href="https://discord.gg/dYGchayRBG" target="_blank" rel="noopener" aria-label="Discord: Servidor da Recepção">
+          <i class="ti ti-brand-discord" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.instagram.com/crystal_crown_oficial" target="_blank" rel="noopener" aria-label="Instagram">
+          <i class="ti ti-brand-instagram" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.tiktok.com/@crystal.crown.oficial" target="_blank" rel="noopener" aria-label="TikTok">
+          <i class="ti ti-brand-tiktok" aria-hidden="true"></i>
+        </a>
+      </div>
+    </aside>
+
+    <div class="pg-main">
+      <div class="pg-rolo" aria-hidden="true"></div>
+
+      <main class="pg-papel">
+        <h1>Status</h1>
+        <div class="pg-sub">Crystal Crown SMP</div>
+
+        <section class="ev-card status-cartao">
+          <h2>Status do servidor:</h2>
+          <p id="status-servidor" role="status">Sem dados ao vivo</p>
+        </section>
+      </main>
+
+      <div class="pg-rolo" aria-hidden="true"></div>
+    </div>
+  </div>
+
+<script>
+  const linhaStatus = document.getElementById("status-servidor");
+  const urlStatus = "https://crystal-crown-status-api.onrender.com/status";
+
+  function mostrarStatus(texto) {
+    if (linhaStatus.textContent !== texto) {
+      linhaStatus.textContent = texto;
+    }
+  }
+
+  async function atualizarStatus() {
+    try {
+      const resposta = await fetch(urlStatus, { cache: "no-store" });
+      if (!resposta.ok) throw new Error("Sem sinal");
+
+      const dados = await resposta.json();
+
+      if (dados.online === true && Number.isInteger(dados.players)) {
+        const unidade = dados.players === 1 ? "player" : "players";
+        mostrarStatus(`Online - ${dados.players} ${unidade}`);
+      } else if (dados.online === false) {
+        mostrarStatus("Offline");
+      } else {
+        mostrarStatus("Sem sinal");
+      }
+    } catch {
+      mostrarStatus("Sem sinal");
+    } finally {
+      setTimeout(atualizarStatus, 60000);
+    }
+  }
+
+  mostrarStatus("Consultando o servidor…");
+  atualizarStatus();
+</script>
+
+</body>
+</html>
