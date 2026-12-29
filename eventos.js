@@ -1,7 +1,7 @@
 // formato AAAA-MM-DDTHH:MM:SS-03:00 (horário de Brasília/Recife)
 const eventos = [
   {id: "lancamento-servidor-2027-01-08", nome: "Lançamento do servidor", data: "2027-01-08T14:00:00-03:00"}, 
-  {id: "crystal-conference-2027-01-10", nome: "Crystal Conference", data: "2027-01-10T13:30:00"}
+  {id: "crystal-conference-2027-01-09", nome: "Crystal Conference", data: "2027-01-09T13:30:00"}
 ];
 
 const lista = document.getElementById("ev-lista");
