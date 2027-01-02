@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apoie o Crystal Crown · Prévia local</title>
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="jornal.css">
+  <link rel="stylesheet" href="sobre.css">
+  
+  <style>
+    .jj.apoio { grid-template-columns: 220px minmax(0, 1fr); }
+    .apoio .pg-main { min-width: 0; }
+    .apoio .pg-papel h1 { font-size: clamp(2.25rem, 6vw, 4.5rem); }
+    .apoio-intro { max-width: 55ch; margin: 0 auto 1.5rem; text-align: center; }
+    .apoio-intro strong { display: block; margin-top: .5rem; }
+    .apoio-grade { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+    .apoio-card { background: var(--cartao); border: 2px solid var(--tinta-suave); padding: 1rem; }
+    .apoio-card h2 { margin-bottom: .5rem; }
+    .apoio-card p + p { margin-top: .5rem; }
+    .apoio-largo { grid-column: 1 / -1; }
+    .apoio-selo { display: inline-block; margin-top: .75rem; padding: .35rem .5rem; border: 1px solid currentColor; font: 700 .75rem/1.4 Silkscreen, monospace; }
+    .apoio-pix { display: grid; gap: .45rem; margin-top: .75rem; }
+    .apoio-pix label { font-weight: 700; }
+    .apoio-pix textarea { display: block; width: 100%; padding: .6rem; resize: vertical; background: var(--pergaminho); color: var(--tinta); border: 1px solid var(--tinta-suave); font: .9rem/1.4 monospace; }
+    .apoio-copia { justify-self: start; background: var(--placa); color: var(--letra-placa); border: 2px solid var(--borda-escura); padding: .65rem .85rem; font: 700 .8rem Silkscreen, monospace; cursor: pointer; }
+    .apoio-copia:hover { background: var(--placa-hover); }
+    .apoio-copia:focus-visible, .apoio-pix textarea:focus-visible { outline: 2px solid var(--tinta); outline-offset: 2px; }
+    .apoio-retorno:empty { display: none; }
+    .apoio-trilho { height: .65rem; margin: .7rem 0; border: 1px solid var(--tinta-suave); background: repeating-linear-gradient(135deg, transparent 0 6px, var(--pergaminho) 6px 12px); }
+    @media (max-width: 870px) { .apoio-grade { grid-template-columns: minmax(0, 1fr); } }
+    @media (max-width: 760px) { .jj.apoio { grid-template-columns: minmax(0, 1fr); } }
+    #meta-progresso {
+  -webkit-appearance: none;
+  appearance: none;
+  box-sizing: border-box;
+  border: 2px solid #b9892e;
+  box-shadow: 0 0 0 1px #5c3a18;
+  border-radius: 999px;
+  overflow: hidden;
+  background-color: var(--pergaminho, #f4e2b9);
+  background-image: linear-gradient(
+    135deg,
+    #e8873255 25%, transparent 25%,
+    transparent 50%, #e8873255 50%,
+    #e8873255 75%, transparent 75%
+  );
+  background-size: 24px 24px;
+  animation: listras-da-meta 1.2s linear infinite;
+}
+
+#meta-progresso::-webkit-progress-bar {
+  background: transparent;
+}
+
+#meta-progresso::-webkit-progress-value {
+  background: #b9892e;
+  border-radius: 999px;
+}
+
+#meta-progresso::-moz-progress-bar {
+  background: #b9892e;
+  border-radius: 999px;
+}
+
+@keyframes listras-da-meta {
+  to { background-position: 24px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #meta-progresso { animation: none; }
+}
+
+#meta-progresso::-webkit-progress-value {
+    box-shadow: inset 0 0 0 1px #5c3a1866;
+}
+
+#meta-progresso::-moz-progress-bar {
+    box-shadow: inset 0 0 0 1px #5c3a1866;
+}
+  </style>
+</head>
+<body>
+  <div class="jj apoio">
+    <aside class="jj-side">
+      <a class="jj-logo" href="index.html">
+        <img src="imagens/letralogo.png" alt="Crystal Crown">
+      </a>
+
+      <nav class="jj-menu" aria-label="Menu principal">
+        <a href="reino.html">Jornal</a>
+        <a href="status.html">Status</a>
+        <a href="eventos.html">Eventos</a>
+        <a href="formularios.html">Formulários</a>
+        <a href="apoie.html" class="on" aria-current="page">Apoie</a>
+        <a href="sobre.html">Sobre nós</a>
+      </nav>
+
+      <div class="jj-redes">
+        <a href="https://discord.gg/dYGchayRBG" target="_blank" rel="noopener" aria-label="Discord: Servidor da Recepção">
+          <i class="ti ti-brand-discord" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.instagram.com/crystal_crown_oficial" target="_blank" rel="noopener" aria-label="Instagram">
+          <i class="ti ti-brand-instagram" aria-hidden="true"></i>
+        </a>
+        <a href="https://www.tiktok.com/@crystal.crown.oficial" target="_blank" rel="noopener" aria-label="TikTok">
+          <i class="ti ti-brand-tiktok" aria-hidden="true"></i>
+        </a>
+      </div>
+    </aside>
+
+    <div class="pg-main">
+      <div class="pg-rolo" aria-hidden="true"></div>
+      <main class="pg-papel" id="conteudo">
+        <h1>Apoie o Crystal Crown</h1>
+        <p class="pg-sub">Tesouro do Reino</p>
+
+        <section class="apoio-intro" aria-label="Sobre a campanha">
+          <p>Quer ajudar a manter o reino de pé? As contribuições vão para a hospedagem do servidor de Minecraft Bedrock do Crystal Crown.</p>
+          <strong>Doar é opcional. Não é preciso doar para jogar.</strong>
+        </section>
+
+        <div class="apoio-grade">
+<section class="apoio-card apoio-largo" aria-labelledby="meta-titulo">
+  <h2 id="meta-titulo">Meta mensal: R$ 47,62</h2>
+
+  <div style="display: flex; justify-content: space-between; gap: .75rem;">
+    <strong><span id="valor-arrecadado"></span> arrecadados</strong>
+    <span>R$ 47,62</span>
+  </div>
+
+  <progress
+    id="meta-progresso"
+    aria-label="Progresso da meta mensal de hospedagem"
+    max="47.62"
+    value="10"
+    style="display: block; width: 100%; height: 1rem; margin: .5rem 0; accent-color: #b9892e;"
+  ></progress>
+
+  <p>Cada Pix ajuda a manter o reino online. Atualizamos o total à medida que confirmamos as contribuições.</p>
+</section>
+
+
+
+<script>
+  const barraMeta = document.getElementById('meta-progresso');
+  const totalMensal = Number(barraMeta.getAttribute('value'));
+  const alvo = Math.min(totalMensal, barraMeta.max);
+
+  document.getElementById('valor-arrecadado').textContent =
+    totalMensal.toLocaleString('pt-BR', {
+      style: 'currency',
+      currency: 'BRL'
+    });
+
+  const reduzirMovimento =
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (alvo > 0 && !reduzirMovimento) {
+    barraMeta.value = 0;
+    const duracao = 900;
+    let inicio;
+
+    function animar(agora) {
+      inicio ??= agora;
+      const tempo = Math.min((agora - inicio) / duracao, 1);
+      barraMeta.value = alvo * (1 - (1 - tempo) ** 3);
+
+      if (tempo < 1) requestAnimationFrame(animar);
+    }
+
+    requestAnimationFrame(animar);
+  }
+</script>
+
+          <section class="apoio-card" aria-labelledby="pix-titulo">
+            <h2 id="pix-titulo">Como contribuir</h2>
+            <p>Use o Pix Copia e Cola no app do seu banco e confira o destinatário antes de confirmar.</p>
+            <div class="apoio-pix">
+              <label for="codigo-pix">Pix Copia e Cola</label>
+              <textarea id="codigo-pix" rows="3" readonly spellcheck="false" autocapitalize="off">00020126990014br.gov.bcb.pix01360f399ab5-d3cd-47da-a2d6-84eeed7412dd0237Cofrinho de NICOLAS DIOGENES SILVA DE5204000053039865802BR5925NICOLAS DIOGENES SILVA DE6015JABOATAO DOS GU61085436002062270523COFRVjIwMVJNUFMyMDAwMDI630440B8</textarea>
+              <button type="button" id="copiar-pix" class="apoio-copia">Copiar Pix</button>
+              <p id="retorno-pix" class="apoio-retorno" role="status"></p>
+            </div>
+          </section>
+
+          <section class="apoio-card" aria-labelledby="transparencia-titulo">
+            <h2 id="transparencia-titulo">Pra onde vai o apoio?</h2>
+            <p>
+                O apoio vai para a hospedagem do servidor do Crystal Crown na EnxadaHost.
+                O plano é trimestral e custa <strong>R$ 142,85 a cada três meses</strong>.
+                Dividimos esse pagamento em 3 parcelas, por isso nossa meta é arrecadar
+                <strong>R$ 47,62 por mês</strong> para ajudar a cobrir a hospedagem.
+            </p>
+            <hr style="border: 0; border-top: 1px solid var(--tinta-suave); margin: 1rem 0;">
+
+            <h3>O que fazer depois de doar?</h3>
+            <p>
+                Abra um ticket no servidor principal do Crystal Crown no Discord e envie o comprovante do pix dentro do ticket. Assim, a equipe pode registrar a sua contribuição e atribuir o seu cargo de V.I.P. 
+            </p>
+          </section>
+        </div>
+      </main>
+      <div class="pg-rolo" aria-hidden="true"></div>
+    </div>
+  </div>
+  <script>
+    const campoPix = document.getElementById('codigo-pix');
+    const retornoPix = document.getElementById('retorno-pix');
+    document.getElementById('copiar-pix').addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(campoPix.value);
+        retornoPix.textContent = 'Código Pix copiado.';
+      } catch {
+        campoPix.focus();
+        campoPix.select();
+        retornoPix.textContent = 'Não deu pra copiar automaticamente. Copie o código selecionado.';
+      }
+    });
+  </script>
+</body>
+</html>

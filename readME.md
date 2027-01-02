@@ -6,6 +6,7 @@ Site oficial do Crystal Crown SMP, servidor de RP no Minecraft Bedrock: crystalc
 - Jornal: notícias do servidor
 - Eventos: contagem regressiva em JavaScript puro, no fuso de Brasília via Intl.DateTimeFormat
 - Formulários: inscrição para o servidor
+- Apoie: doações para arrecadar dinheiro para o servidor
 - Sobre nós: equipe do Crystal Crown
 
 ## Feito com
